@@ -27,7 +27,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   const analyticsEnabled = process.env.ANALYTICS_ENABLED === "true" &&
-    process.env.VERCEL_ENV === "production" && !MOCKING_ENABLED;
+    process.env.DEPLOY_ENV === "production" && !MOCKING_ENABLED;
 
   return (
     <html lang="ko" className="h-full antialiased">

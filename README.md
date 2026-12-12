@@ -40,7 +40,7 @@
   <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind" />
 </p>
 
-**Next.js 16 · React 19 · TypeScript · Tailwind CSS · TanStack Query · Vercel**
+**Next.js 16 · React 19 · TypeScript · Tailwind CSS · TanStack Query · Cloudflare Workers**
 
 ###  Backend
 
