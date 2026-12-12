@@ -53,7 +53,7 @@ export default defineConfig({
     env: {
       NEXT_PUBLIC_API_MOCKING: analytics ? "false" : "true",
       ANALYTICS_ENABLED: analytics ? "true" : "false",
-      VERCEL_ENV: analytics ? "production" : "preview",
+      DEPLOY_ENV: analytics ? "production" : "preview",
       NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-TEST233",
       NEXT_PUBLIC_CLARITY_PROJECT_ID: "yiqqighve5",
     },
