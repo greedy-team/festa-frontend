@@ -33,7 +33,7 @@ it.each(pages)("%s는 운영자와 시행일을 밝힌다", (_, Page) => {
 
 it("개인정보 처리방침은 국외 이전 대상과 분석 도구를 모두 적는다", () => {
   const html = renderToStaticMarkup(<PrivacyPage />);
-  for (const name of ["Google LLC", "Microsoft Corporation", "Oracle Corporation", "Vercel Inc."]) {
+  for (const name of ["Google LLC", "Microsoft Corporation", "Oracle Corporation", "Cloudflare, Inc."]) {
     expect(html).toContain(name);
   }
   expect(html).toContain(OPERATOR_NAME);
