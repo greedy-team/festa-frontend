@@ -1,6 +1,6 @@
 # festa-frontend
 
-축제 정보 서비스 프론트엔드. Next.js App Router 기반이며 Vercel에 배포합니다.
+축제 정보 서비스 프론트엔드. Next.js App Router 기반이며 Cloudflare Workers(OpenNext)에 배포합니다.
 
 ## 빠른 시작
 
@@ -11,11 +11,15 @@ pnpm build        # 프로덕션 빌드 (CI가 PR에서 검증)
 pnpm lint         # ESLint
 ```
 
-로컬 환경변수는 직접 만들지 말고 당겨옵니다.
+로컬 환경변수는 `.env.local`에 직접 만듭니다 (gitignore 대상).
 
 ```bash
-vercel env pull .env.local
+NEXT_PUBLIC_API_BASE_URL=https://dev-api.every-festa.com
+NEXT_PUBLIC_API_MOCKING=false
+NEXT_PUBLIC_GOOGLE_MAPS_KEY=<키>
 ```
+
+분석 ID(`NEXT_PUBLIC_GA_MEASUREMENT_ID`·`NEXT_PUBLIC_CLARITY_PROJECT_ID`)는 로컬에서 넣지 않습니다.
 
 ## 작업 원칙
 
@@ -48,8 +52,10 @@ Codex는 `AGENTS.md`와 `.agents/skills/`만 자동으로 읽습니다. `.claude
 깨면 안 되는 것들입니다. 어긴 채 진행하지 마세요.
 
 - **패키지 매니저는 pnpm.** `npm`·`yarn` 금지 — `package-lock.json`이 생기면 CI가 깨집니다
-- **`main`에 직접 푸시 금지.** `main` 푸시는 곧 Vercel Production 배포입니다
-- **앱 환경변수는 Vercel에 등록.** 빌드가 Vercel에서 돌기 때문에 GitHub Secrets에 넣어도 앱에 들어가지 않습니다
+- **`main`에 직접 푸시 금지.** `main` 푸시는 곧 Cloudflare 운영 Worker 배포입니다
+- **앱 환경변수는 GitHub Variables(Environment `production`/`preview`)에 등록.** `NEXT_PUBLIC_*`는 빌드 때 번들에 박힙니다. Cloudflare 토큰만 Secrets입니다
+- **`wrangler.jsonc`의 `routes`는 `env`로 상속됩니다.** 미리보기 env에 `"routes": []`를 빼면 운영 도메인을 미리보기가 가져갑니다
+- **운영 도메인(apex·www)은 Workers 커스텀 도메인입니다.** Cloudflare가 DNS 레코드를 직접 관리하므로, 같은 이름에 A·CNAME 레코드를 따로 만들면 다음 연결이 거절됩니다(`already has externally managed DNS records`)
 - **커밋 메시지에 AI 태그 금지.** `Co-Authored-By: Claude`·`Generated with …`·GPT 서명 등 전부 — 규칙 원본은 [`TEAM-CONVENTIONS.md`](./TEAM-CONVENTIONS.md) §4
 - **커밋·푸시는 사용자가 요청할 때만.** 알아서 하지 않습니다
 
@@ -106,8 +112,8 @@ docs/reports/   구현 보고서
 | 언제 | 무엇이 |
 | --- | --- |
 | PR → `main`/`develop` | 빌드 검증 (`pnpm install --frozen-lockfile && pnpm build`) |
-| push `develop` | Vercel Preview 배포 |
-| push `main` | Vercel Production 배포 + 버전 태그 |
+| push `develop` | Cloudflare 미리보기 Worker 배포 (`festa-frontend-preview`) |
+| push `main` | Cloudflare 운영 Worker 배포 (`festa-frontend`) + 버전 태그 |
 | 이슈 생성·라벨 변경 | 브랜치명·커밋 메시지 댓글 |
 | PR → `develop` 머지 | 이슈 자동 종료 |
 | `develop` → `main` PR | 버전·CHANGELOG·README를 준비 PR에서 갱신·검증 후 자동 머지 |

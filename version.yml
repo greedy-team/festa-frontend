@@ -59,7 +59,7 @@ deploy:                          # 마법사가 기억하는 배포 설정 (비�
     last_update_date: "2026-08-02"
     options:
       intent: "app"   # 프로젝트 성격(app/library/both/none/manual) — 배포 질문 유도 기준
-      deploy: "vercel"
+      deploy: "none"   # Cloudflare Workers(cloudflare-deploy.yaml)는 projectops 템플릿이 아니라 직접 관리한다 (#271)
       publish: []
       secret_backup: false
       code_review:

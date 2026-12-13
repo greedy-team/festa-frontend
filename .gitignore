@@ -42,6 +42,11 @@ yarn-error.log*
 # vercel
 .vercel
 
+# cloudflare (OpenNext 빌드 산출물)
+/.open-next/
+/.wrangler/
+.dev.vars
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts

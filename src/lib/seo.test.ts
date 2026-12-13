@@ -5,11 +5,11 @@ import nextConfig from "../../next.config";
 afterEach(() => vi.unstubAllEnvs());
 
 it("프리뷰 전체를 noindex하고 프로덕션에서는 showcase만 헤더로 제외한다", async () => {
-  vi.stubEnv("VERCEL_ENV", "preview");
+  vi.stubEnv("DEPLOY_ENV", "preview");
   expect(await nextConfig.headers?.()).toEqual([{
     source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
   }]);
-  vi.stubEnv("VERCEL_ENV", "production");
+  vi.stubEnv("DEPLOY_ENV", "production");
   expect(await nextConfig.headers?.()).toEqual([{
     source: "/showcase/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
   }]);
