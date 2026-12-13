@@ -399,7 +399,7 @@ export default function PrivacyPage() {
                 <td className={td}>위탁 계약이 끝날 때까지</td>
               </tr>
               <tr>
-                <td className={td}>Vercel Inc.</td>
+                <td className={td}>Cloudflare, Inc.</td>
                 <td className={td}>웹 화면 호스팅·배포</td>
                 <td className={td}>위탁 계약이 끝날 때까지</td>
               </tr>
@@ -479,7 +479,7 @@ export default function PrivacyPage() {
                 </td>
               </tr>
               <tr>
-                <td className={td}>Vercel Inc. (privacy@vercel.com)</td>
+                <td className={td}>Cloudflare, Inc. (privacyquestions@cloudflare.com)</td>
                 <td className={td}>미국</td>
                 <td className={td}>요청 기록(접속 정보)</td>
                 <td className={td}>화면을 요청할 때 네트워크를 통해 전송</td>
@@ -718,8 +718,17 @@ export default function PrivacyPage() {
           시작하지 않습니다.
         </p>
         <ul className="flex flex-col gap-1 text-body text-ink">
-          <li>시행일: {POLICY_EFFECTIVE_DATE}</li>
-          <li>이전 방침: 최초 시행본이라 이전 방침이 없습니다.</li>
+          <li>
+            최초 시행일: {POLICY_EFFECTIVE_DATE}
+          </li>
+          <li>
+            개정 시행일: 2026년 12월 13일 — 웹 화면 호스팅 수탁자를 Vercel
+            Inc.에서 Cloudflare, Inc.로 변경했습니다(제4조·제6조의 표).
+          </li>
+          <li>
+            이전 방침: {POLICY_EFFECTIVE_DATE} 시행본(웹 화면 호스팅 수탁자:
+            Vercel Inc.)
+          </li>
         </ul>
       </section>
     </Container>

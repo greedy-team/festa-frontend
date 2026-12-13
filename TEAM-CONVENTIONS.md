@@ -178,7 +178,6 @@ docs/pr/        PR 본문 초안
 | 언제 | `festa-frontend` | `festa-backend` | `festa-crawler` |
 | --- | --- | --- | --- |
 | PR → `main`/`develop` | 빌드 검증 (`pnpm build`) | — *(백엔드팀 구성 예정)* | — *(필요해지면 추가)* |
-| push `develop` | Cloudflare **미리보기** Worker 배포 | — | — |
 | push `main` | Cloudflare **운영** Worker 배포 | — | — |
 | push `main` | 버전 태그 + README 갱신 | 버전 태그 + README 갱신 | 버전 태그 + README 갱신 |
 | `develop` → `main` PR | CHANGELOG + 자동 머지 | CHANGELOG + 자동 머지 | CHANGELOG + 자동 머지 |
@@ -199,7 +198,7 @@ pnpm dev
 
 **앱 환경변수는 GitHub Variables에 등록합니다.** 빌드가 GitHub Actions에서 돌고, `NEXT_PUBLIC_*`는 빌드 때 번들에 박히므로 Secrets가 아니라 Variables입니다 (공개되는 값).
 
-- 저장소 Settings → Environments → `production` / `preview` 각각에 같은 이름으로 등록
+- 저장소 Settings → Environments → `production`에 등록
 - 로컬: `.env.local`을 직접 만듭니다 (키 목록은 `AGENTS.md`)
 
 ## festa-backend
