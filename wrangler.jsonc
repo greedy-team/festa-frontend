@@ -1,5 +1,4 @@
-// Cloudflare Workers 배포 설정(#271). 최상위가 운영(every-festa.com), env.preview가 develop 미리보기다.
-// wrangler의 env는 바인딩을 상속하지 않는다 — 미리보기에도 전부 다시 적는다.
+// Cloudflare Workers 배포 설정(#271). 운영(every-festa.com) Worker 하나만 둔다. 미리보기 Worker는 #279에서 없앴다.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "main": ".open-next/worker.js",
@@ -38,30 +37,5 @@
     }
   ],
   // next/image 최적화
-  "images": { "binding": "IMAGES" },
-
-  "env": {
-    "preview": {
-      // 워커 이름은 festa-frontend-preview가 된다. 도메인 라우트는 없고 workers.dev 주소로만 열린다.
-      // routes는 env로 상속되므로 빈 배열로 끊어야 한다 — 안 그러면 운영 도메인을 미리보기가 가져간다.
-      "routes": [],
-      "workers_dev": true,
-      "vars": { "DEPLOY_ENV": "preview", "ANALYTICS_ENABLED": "false" },
-      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "festa-frontend-preview" }],
-      "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
-      "r2_buckets": [{ "binding": "NEXT_INC_CACHE_R2_BUCKET", "bucket_name": "festa-frontend-cache-preview" }],
-      "durable_objects": {
-        "bindings": [{ "name": "NEXT_CACHE_DO_QUEUE", "class_name": "DOQueueHandler" }]
-      },
-      "migrations": [{ "tag": "v1", "new_sqlite_classes": ["DOQueueHandler"] }],
-      "d1_databases": [
-        {
-          "binding": "NEXT_TAG_CACHE_D1",
-          "database_name": "festa-frontend-tag-cache-preview",
-          "database_id": "c5ef29e7-582a-4625-af64-12f4275d792b"
-        }
-      ],
-      "images": { "binding": "IMAGES" }
-    }
-  }
+  "images": { "binding": "IMAGES" }
 }
