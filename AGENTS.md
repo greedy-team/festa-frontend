@@ -55,6 +55,7 @@ Codex는 `AGENTS.md`와 `.agents/skills/`만 자동으로 읽습니다. `.claude
 - **`main`에 직접 푸시 금지.** `main` 푸시는 곧 Cloudflare 운영 Worker 배포입니다
 - **앱 환경변수는 GitHub Variables(Environment `production`/`preview`)에 등록.** `NEXT_PUBLIC_*`는 빌드 때 번들에 박힙니다. Cloudflare 토큰만 Secrets입니다
 - **`wrangler.jsonc`의 `routes`는 `env`로 상속됩니다.** 미리보기 env에 `"routes": []`를 빼면 운영 도메인을 미리보기가 가져갑니다
+- **운영 도메인(apex·www)은 Workers 커스텀 도메인입니다.** Cloudflare가 DNS 레코드를 직접 관리하므로, 같은 이름에 A·CNAME 레코드를 따로 만들면 다음 연결이 거절됩니다(`already has externally managed DNS records`)
 - **커밋 메시지에 AI 태그 금지.** `Co-Authored-By: Claude`·`Generated with …`·GPT 서명 등 전부 — 규칙 원본은 [`TEAM-CONVENTIONS.md`](./TEAM-CONVENTIONS.md) §4
 - **커밋·푸시는 사용자가 요청할 때만.** 알아서 하지 않습니다
 
