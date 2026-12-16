@@ -1,14 +1,34 @@
 {
   "metadata": {
-    "lastUpdated": "2026-09-20T03:34:23Z",
-    "currentVersion": "0.1.21",
+    "lastUpdated": "2026-12-16T04:57:15Z",
+    "currentVersion": "0.1.22",
     "projectType": "react",
     "projectTypes": [
       "react"
     ],
-    "totalReleases": 21
+    "totalReleases": 22
   },
   "releases": [
+    {
+      "version": "0.1.22",
+      "project_type": "react",
+      "project_types": [
+        "react"
+      ],
+      "date": "2026-12-16",
+      "pr_number": 284,
+      "raw_summary": "## Summary by CodeRabbit\n\n## 릴리스 노트\n\n* **기타**\n  * Merge pull request from greedy-team/fix_282_릴리스_pr에서_release_changelog가_시작되지_않음\n  * fix : 릴리스 워크플로우 트리거를 pull_request로 전환",
+      "parsed_changes": {
+        "기타": {
+          "title": "기타",
+          "items": [
+            "Merge pull request from greedy-team/fix_282_릴리스_pr에서_release_changelog가_시작되지_않음",
+            "fix : 릴리스 워크플로우 트리거를 pull_request로 전환"
+          ]
+        }
+      },
+      "parse_method": "markdown"
+    },
     {
       "version": "0.1.21",
       "project_type": "react",
