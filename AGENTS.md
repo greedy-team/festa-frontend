@@ -125,4 +125,5 @@ docs/reports/   구현 보고서
 - 릴리스 워크플로우는 `git add -A`로 커밋합니다. 워킹 트리에 남긴 임시 파일이 릴리스 커밋에 쓸려 들어갑니다
 - `.github/scripts/`와 워크플로우는 `npx projectops` 업데이트 시 덮어써집니다. 설정은 코드 기본값이 아니라 `version.yml`에 둡니다
 - `PROJECT-COMMON-README-VERSION-UPDATE.yaml`은 제거했습니다. README 갱신은 `RELEASE-CHANGELOG`의 준비 PR이 담당합니다. projectops 업데이트 시 main 직접 푸시·develop 역병합을 하는 옛 워크플로우를 복원하지 마세요
+- `RELEASE-CHANGELOG`의 트리거는 `pull_request_target`이 아니라 `pull_request`입니다(#282). 공개 저장소에서는 `pull_request_target`이 기본 차단돼 릴리스 PR이 `startup_failure`로 멈췄습니다. `npx projectops` 업데이트로 되돌아가면 같은 증상이 다시 납니다
 - `version.yml`의 `deploy:` 블록은 런타임에 아무도 읽지 않습니다. `npx projectops` 재실행 때만 쓰이는 메모입니다
